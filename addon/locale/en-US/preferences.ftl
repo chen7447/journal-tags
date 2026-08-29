@@ -1,0 +1,20 @@
+prefs-title = Journal Tags
+prefs-secretKey = EasyScholar secret key
+prefs-fetch = Fetch
+prefs-refetch = Re-fetch
+prefs-fetch-nokey = Enter the secret key first
+prefs-fetch-running = Fetching { $done } / { $total }…
+prefs-fetch-done = Fetched { $ok } / { $total }
+prefs-fetch-done-fail = Fetched { $ok } / { $total }, { $fail } failed (see debug log)
+prefs-fetch-suspect = No data returned — the secret key may be invalid
+prefs-fields = Fields
+prefs-map = Label map
+prefs-rankColors = Rank colors
+prefs-defaultColor = Default color
+prefs-textColor = Text color
+prefs-sortBy = Sort by
+prefs-ifField = Impact-factor field
+prefs-opacity = Opacity
+prefs-margin = Margin
+prefs-padding = Padding
+prefs-help = Comma-separated fields, e.g. sciif, sci, utd24. Map format: 北大中文核心=北核. Click a cell to refresh that journal.

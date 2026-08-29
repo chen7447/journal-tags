@@ -1,0 +1,12 @@
+pref("secretKey", "");
+pref("fields", "sciif, sci, utd24, ajg, sciBase, ssci, pku, 复合影响因子");
+pref("map", "北大中文核心=北核, SCIIF=IF, SCIIF(5)=IF(5), SCI基础版=中科院");
+pref("rankColors", "#ffe2dd, #e8deee, #dbeddb, #fadec9, #e9e8e7");
+pref("defaultColor", "#86dad1");
+pref("textColor", "auto");
+pref("sortBy", "sci, -sciif");
+pref("opacity", "1");
+pref("margin", "0.08");
+pref("padding", "0.455");
+pref("ifField", "sciif");
+pref("cacheMaxAgeDays", "180");

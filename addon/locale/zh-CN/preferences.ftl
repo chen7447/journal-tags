@@ -1,0 +1,20 @@
+prefs-title = Journal Tags
+prefs-secretKey = EasyScholar 密钥
+prefs-fetch = 读取
+prefs-refetch = 重新读取
+prefs-fetch-nokey = 先填密钥
+prefs-fetch-running = 正在读取 { $done } / { $total }…
+prefs-fetch-done = 已读取 { $ok } / { $total }
+prefs-fetch-done-fail = 已读取 { $ok } / { $total }，失败 { $fail }（详见调试日志）
+prefs-fetch-suspect = 未取到任何数据，密钥可能无效
+prefs-fields = 显示字段
+prefs-map = 标签映射
+prefs-rankColors = 分区颜色
+prefs-defaultColor = 默认颜色
+prefs-textColor = 文字颜色
+prefs-sortBy = 排序
+prefs-ifField = 影响因子字段
+prefs-opacity = 透明度
+prefs-margin = 间距
+prefs-padding = 内边距
+prefs-help = 字段用逗号分隔，例如 sciif, sci, utd24。映射格式：北大中文核心=北核。点单元格可强制刷新该期刊。

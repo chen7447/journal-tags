@@ -1,0 +1,35 @@
+{
+  "name": "zotero-journal-tags",
+  "type": "module",
+  "version": "0.3.0",
+  "description": "EasyScholar journal tags and impact factor columns for Zotero",
+  "config": {
+    "addonName": "Journal Tags",
+    "addonID": "journaltags@chen7447",
+    "addonRef": "journaltags",
+    "addonInstance": "JournalTags",
+    "prefsPrefix": "extensions.zotero.journaltags"
+  },
+  "author": "chen7447",
+  "license": "MIT",
+  "homepage": "https://github.com/chen7447/journal-tags#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chen7447/journal-tags.git"
+  },
+  "scripts": {
+    "start": "zotero-plugin serve",
+    "build": "zotero-plugin build",
+    "lint:check": "prettier --check . && eslint .",
+    "lint:fix": "prettier --write . && eslint . --fix"
+  },
+  "dependencies": {
+    "zotero-plugin-toolkit": "^5.1.0-beta.13"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3",
+    "zotero-plugin-scaffold": "^0.8.2",
+    "zotero-types": "^4.1.0-beta.4"
+  }
+}

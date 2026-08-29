@@ -1,0 +1,69 @@
+<linkset>
+  <html:link rel="localization" href="__addonRef__-preferences.ftl" />
+</linkset>
+<vbox id="zotero-prefpane-__addonRef__">
+  <groupbox>
+    <label><html:h2 data-l10n-id="prefs-title"></html:h2></label>
+    <hbox align="center">
+      <label data-l10n-id="prefs-secretKey" control="journaltags-secretKey" />
+      <html:input id="journaltags-secretKey" type="text" flex="1"
+        preference="extensions.zotero.__addonRef__.secretKey" />
+    </hbox>
+    <hbox align="center">
+      <html:button id="journaltags-fetch" data-l10n-id="prefs-fetch" />
+      <html:button id="journaltags-refetch" data-l10n-id="prefs-refetch" />
+      <label id="journaltags-fetch-status" />
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="prefs-fields" control="journaltags-fields" />
+      <html:input id="journaltags-fields" type="text" flex="1"
+        preference="extensions.zotero.__addonRef__.fields" />
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="prefs-map" control="journaltags-map" />
+      <html:input id="journaltags-map" type="text" flex="1"
+        preference="extensions.zotero.__addonRef__.map" />
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="prefs-rankColors" control="journaltags-rankColors" />
+      <html:input id="journaltags-rankColors" type="text" flex="1"
+        preference="extensions.zotero.__addonRef__.rankColors" />
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="prefs-defaultColor" control="journaltags-defaultColor" />
+      <html:input id="journaltags-defaultColor" type="text"
+        preference="extensions.zotero.__addonRef__.defaultColor" />
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="prefs-textColor" control="journaltags-textColor" />
+      <html:input id="journaltags-textColor" type="text"
+        preference="extensions.zotero.__addonRef__.textColor" />
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="prefs-sortBy" control="journaltags-sortBy" />
+      <html:input id="journaltags-sortBy" type="text" flex="1"
+        preference="extensions.zotero.__addonRef__.sortBy" />
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="prefs-ifField" control="journaltags-ifField" />
+      <html:input id="journaltags-ifField" type="text"
+        preference="extensions.zotero.__addonRef__.ifField" />
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="prefs-opacity" control="journaltags-opacity" />
+      <html:input id="journaltags-opacity" type="text"
+        preference="extensions.zotero.__addonRef__.opacity" />
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="prefs-margin" control="journaltags-margin" />
+      <html:input id="journaltags-margin" type="text"
+        preference="extensions.zotero.__addonRef__.margin" />
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="prefs-padding" control="journaltags-padding" />
+      <html:input id="journaltags-padding" type="text"
+        preference="extensions.zotero.__addonRef__.padding" />
+    </hbox>
+    <description data-l10n-id="prefs-help" />
+  </groupbox>
+</vbox>

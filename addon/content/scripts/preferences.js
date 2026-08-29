@@ -1,43 +1,15 @@
 (() => {
-  // 诊断探针：优先写入插件专属日志窗口（Zotero.JournalTags.api.debugLog.log），
-  // 插件实例不可达时退回 Zotero 全局日志（帮助→调试输出日志→查看 可见）
-  const fmt = (a) => (typeof a === "object" ? JSON.stringify(a) : String(a));
-  const dbg = (...args) => {
-    const line = args.map(fmt).join(" ");
-    try {
-      const api = Zotero?.JournalTags?.api?.debugLog;
-      if (api?.log) {
-        api.log("[prefs]", line);
-        return;
-      }
-    } catch (e) {}
-    try {
-      Zotero.debug(`[Journal Tags] [prefs] ${line}`);
-    } catch (e) {}
-  };
-
-  dbg("script loaded; Zotero.JournalTags:", typeof Zotero?.JournalTags);
-
   // Zotero 面板加载器（preferences.js _loadPane）先执行脚本、后插入面板 DOM，
   // 顶层 getElementById 必然为空——延后到 DOM 插入完成后再绑定
   const bind = () => {
     const btnFetch = document.getElementById("journaltags-fetch");
     const btnRefetch = document.getElementById("journaltags-refetch");
     const status = document.getElementById("journaltags-fetch-status");
-    dbg(
-      "bind; fetch:",
-      !!btnFetch,
-      "refetch:",
-      !!btnRefetch,
-      "status:",
-      !!status,
-    );
     if ((!btnFetch && !btnRefetch) || btnFetch?.dataset.jtBound) {
       return !!(btnFetch || btnRefetch);
     }
     const buttons = [btnFetch, btnRefetch].filter(Boolean);
     const run = async (mode) => {
-      dbg("fetch clicked, mode:", mode);
       for (const b of buttons) b.disabled = true;
       status.textContent = "";
       try {
@@ -65,7 +37,6 @@
           },
           { mode },
         );
-        dbg("fetchVisible returned:", result);
         if (result?.error === "no-key") {
           document.l10n?.setAttributes?.(
             status,
@@ -101,7 +72,6 @@
           },
         );
       } catch (e) {
-        dbg("fetch failed:", String(e));
         status.textContent = String(e);
       } finally {
         for (const b of buttons) b.disabled = false;

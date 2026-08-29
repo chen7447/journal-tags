@@ -1,6 +1,5 @@
 import { config } from "../package.json";
 import hooks from "./hooks";
-import { debugLog } from "./modules/debugLog";
 import { createZToolkit } from "./utils/ztoolkit";
 
 class Addon {
@@ -23,7 +22,7 @@ class Addon {
       ztoolkit: createZToolkit(),
     };
     this.hooks = hooks;
-    this.api = { debugLog };
+    this.api = {};
   }
 }
 

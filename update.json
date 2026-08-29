@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "journaltags@chen7447": {
+      "updates": [
+        {
+          "version": "0.3.1",
+          "update_link": "https://github.com/chen7447/journal-tags/releases/download/v0.3.1/journal-tags.xpi",
+          "update_hash": "sha512:5b9887d05c50147773eec5ecf2dd009c0e0f1268216e6a2db28636db6e17de0b1ed35366109c9e9ff811760188f22651ed3c67ba0a9917a1856d98f84ee16c80",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "6.999",
+              "strict_max_version": "10.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

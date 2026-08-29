@@ -1,7 +1,7 @@
 {
   "name": "zotero-journal-tags",
   "type": "module",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "EasyScholar journal tags and impact factor columns for Zotero",
   "config": {
     "addonName": "Journal Tags",
@@ -19,7 +19,7 @@
   },
   "scripts": {
     "start": "zotero-plugin serve",
-    "build": "zotero-plugin build",
+    "build": "zotero-plugin build && node -e \"require('fs').copyFileSync('.scaffold/build/update.json','update.json')\"",
     "lint:check": "prettier --check . && eslint .",
     "lint:fix": "prettier --write . && eslint . --fix"
   },

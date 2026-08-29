@@ -3,12 +3,6 @@
 /* eslint-disable */
 // @ts-nocheck
 export type FluentMessageId =
-  | 'debugLog-autoScroll'
-  | 'debugLog-clear'
-  | 'debugLog-copyAll'
-  | 'debugLog-copyReport'
-  | 'debugLog-refresh'
-  | 'menuitem-debugLog'
   | 'picker-if-refresh'
   | 'picker-tags-rebuild'
   | 'prefs-defaultColor'

@@ -29,6 +29,10 @@ Zotero 条目列表显示 EasyScholar 期刊标签和影响因子。
 | 排序 | 标签列排序键，`-` 前缀表示数值倒序 | `sci, -sciif` |
 | 影响因子字段 | 影响因子列用哪个字段 | `sciif` |
 
+## 参考
+
+期刊标签与影响因子功能参考 [ZoteroStyle](https://github.com/MuiseDestiny/ZoteroStyle)。本插件刻意只保留这一项单一功能，不含 ZoteroStyle 的其他繁杂特性。
+
 ## 开发
 
 ```bash

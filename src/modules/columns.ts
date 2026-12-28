@@ -38,7 +38,8 @@ function splitList(value: string) {
 }
 
 function getPublicationTitle(item: Zotero.Item) {
-  if (!item || !item.isRegularItem()) return "";
+  if (!item || typeof item.isRegularItem !== "function" || !item.isRegularItem())
+    return "";
   for (const field of TITLE_FIELDS) {
     const value = item.getField(field as any);
     if (value) return String(value);
@@ -288,18 +289,39 @@ function panes() {
         : [];
 }
 
+function getItemsViews(): any[] {
+  const views: any[] = [];
+  const seen = new Set<any>();
+  const push = (v: any) => {
+    if (v && !seen.has(v)) {
+      seen.add(v);
+      views.push(v);
+    }
+  };
+  for (const pane of panes()) {
+    const libViews = (pane as any).libraryViews;
+    if (libViews && typeof libViews[Symbol.iterator] === "function") {
+      for (const lv of libViews) {
+        push(lv?.itemsView);
+      }
+    }
+    push(pane.itemsView);
+  }
+  return views;
+}
+
 async function refreshItemTree() {
   // 数据可能已变化：影响因子进度条的视图量程（min/max）下次渲染时重算
   ifStats = null;
   try {
     Zotero.ItemTreeManager.refreshColumns();
   } catch (e) {}
-  for (const pane of panes()) {
+  for (const itemsView of getItemsViews()) {
     try {
-      await pane.itemsView?.refreshAndMaintainSelection?.();
+      await itemsView.refreshAndMaintainSelection?.();
     } catch (e) {
       try {
-        pane.itemsView?.tree?.invalidate();
+        itemsView.tree?.invalidate();
       } catch (e2) {}
     }
   }
@@ -417,11 +439,33 @@ function collectTitles() {
       if (title) titles.add(title);
     }
   };
-  for (const pane of panes()) {
-    add(pane.getSortedItems?.() || []);
+  for (const itemsView of getItemsViews()) {
+    try {
+      add(itemsView.getSortedItems?.() || []);
+    } catch (e) {}
   }
   if (!titles.size) {
-    for (const pane of panes()) add(pane.getSelectedItems?.() || []);
+    for (const pane of panes()) {
+      if ("libraryView" in pane && !(pane as any).libraryView) continue;
+      try {
+        add(pane.getSortedItems?.() || []);
+      } catch (e) {}
+    }
+  }
+  if (!titles.size) {
+    for (const itemsView of getItemsViews()) {
+      try {
+        add(itemsView.getSelectedItems?.() || []);
+      } catch (e) {}
+    }
+  }
+  if (!titles.size) {
+    for (const pane of panes()) {
+      if ("libraryView" in pane && !(pane as any).libraryView) continue;
+      try {
+        add(pane.getSelectedItems?.() || []);
+      } catch (e) {}
+    }
   }
   return [...titles];
 }
@@ -469,8 +513,8 @@ export async function fetchVisibleJournals(
   }
   await refreshItemTree();
   const fail = titles.length - ok;
-  // 发出了多次真实请求却一条数据都没拿到 → 大概率是密钥无效
-  const suspectKey = fetched >= 3 && fetchedOk === 0;
+  // 发出了多次真实请求且一条有效数据都没有（包括缓存里也没有） → 大概率是密钥无效
+  const suspectKey = ok === 0 && fetched >= 3 && fetchedOk === 0;
   if (suspectKey)
     ztoolkit.log("fetchVisible: all requests empty, 密钥可能无效");
   return { total: titles.length, ok, fail, suspectKey };
@@ -717,7 +761,14 @@ async function runVisibleFetch(mode: "fill" | "refresh" | "rebuild") {
 
 function onColumnPickerPopup(event: Event) {
   const popup = event.target as any;
-  if (!popup || popup.id !== "zotero-column-picker") return;
+  if (!popup) return;
+  const id = typeof popup.id === "string" ? popup.id : "";
+  const isColumnPicker =
+    id === "zotero-column-picker" ||
+    id.startsWith("zotero-column-picker-") ||
+    Boolean(popup.classList?.contains("zotero-column-picker"));
+  if (!isColumnPicker) return;
+  if (popup.querySelector?.("[data-journaltags-picker]")) return;
   const doc = popup.ownerDocument;
   const mk = (
     l10nID: string,
@@ -725,6 +776,7 @@ function onColumnPickerPopup(event: Event) {
     mode: "refresh" | "rebuild",
   ) => {
     const item = doc.createXULElement("menuitem");
+    item.setAttribute("data-journaltags-picker", "1");
     item.setAttribute("label", fallback);
     try {
       (doc as any).l10n?.setAttributes?.(item, l10nID);
@@ -732,7 +784,9 @@ function onColumnPickerPopup(event: Event) {
     item.addEventListener("command", () => void runVisibleFetch(mode));
     return item;
   };
-  popup.appendChild(doc.createXULElement("menuseparator"));
+  const sep = doc.createXULElement("menuseparator");
+  sep.setAttribute("data-journaltags-picker", "1");
+  popup.appendChild(sep);
   popup.appendChild(
     mk(
       `${config.addonRef}-picker-tags-rebuild`,
@@ -745,12 +799,25 @@ function onColumnPickerPopup(event: Event) {
   );
 }
 
+export function attachColumnPickerMenu(win: Window) {
+  if (!win || !win.document || pickerHandlers.has(win)) return;
+  const handler = onColumnPickerPopup as EventListener;
+  win.document.addEventListener("popupshowing", handler, true);
+  pickerHandlers.set(win, handler);
+}
+
+export function detachColumnPickerMenu(win: Window) {
+  const handler = pickerHandlers.get(win);
+  if (!handler) return;
+  try {
+    win.document?.removeEventListener("popupshowing", handler, true);
+  } catch (e) {}
+  pickerHandlers.delete(win);
+}
+
 function registerColumnPickerMenu() {
   for (const win of Zotero.getMainWindows?.() || []) {
-    if (pickerHandlers.has(win)) continue;
-    const handler = onColumnPickerPopup as EventListener;
-    win.document.addEventListener("popupshowing", handler, true);
-    pickerHandlers.set(win, handler);
+    attachColumnPickerMenu(win);
   }
 }
 

@@ -1,4 +1,6 @@
 import {
+  attachColumnPickerMenu,
+  detachColumnPickerMenu,
   fetchVisibleJournals,
   registerJournalTags,
   unregisterJournalTags,
@@ -14,8 +16,12 @@ async function onStartup() {
   addon.data.initialized = true;
 }
 
-async function onMainWindowLoad(_win: Window) {}
-async function onMainWindowUnload(_win: Window) {}
+async function onMainWindowLoad(win: Window) {
+  attachColumnPickerMenu(win);
+}
+async function onMainWindowUnload(win: Window) {
+  detachColumnPickerMenu(win);
+}
 
 function onShutdown() {
   unregisterJournalTags();
